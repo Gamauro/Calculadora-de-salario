@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcuFácil — Calculadoras Online Gratis para España</title>
+  <meta name="description" content="Calculadoras online gratuitas para España: salario neto, IRPF, IVA, hipoteca, IMC, porcentajes y más. Resultados rápidos, precisos y actualizados 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0a0e1a;--bg2:#0f1525;--bg3:#141c2e;--card:#141c2e;--card-hover:#1a2438;
+      --border:#1e2d47;--border-bright:#2a3d5a;
+      --accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--accent4:#f59e0b;
+      --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--white:#ffffff;
+      --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+      --radius:14px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,0.4);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+    /* ===== COOKIE BANNER ===== */
+    #cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--bg3);border-top:1px solid var(--border-bright);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;z-index:999;font-size:0.85rem;color:var(--text2);}
+    #cookie-banner a{color:var(--accent);}
+    .btn-cookie{background:var(--accent);color:var(--bg);border:none;border-radius:var(--radius-sm);padding:8px 20px;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap;}
+
+    /* ===== NAV ===== */
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+    .logo{font-size:1.3rem;font-weight:800;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;cursor:pointer;}
+    .logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;}
+    .logo span{color:var(--accent);}
+    .nav-links{display:flex;gap:2px;list-style:none;}
+    .nav-links button{background:none;border:none;color:var(--text2);padding:8px 13px;border-radius:var(--radius-sm);font-size:0.875rem;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .nav-links button:hover,.nav-links button.active{color:var(--white);background:var(--bg3);}
+    .nav-links .nav-cta{background:linear-gradient(135deg,var(--accent),#0099cc)!important;color:var(--bg)!important;font-weight:700!important;}
+    .hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;font-size:1.4rem;}
+    @media(max-width:768px){.nav-links{display:none;}.hamburger{display:block;}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px;z-index:99;}}
+
+    /* ===== PAGES ===== */
+    .page{display:none;}
+    .page.active{display:block;}
+
+    /* ===== HERO ===== */
+    .hero{background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,212,255,0.12) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 90% 50%,rgba(124,58,237,0.08) 0%,transparent 60%),var(--bg);padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,212,255,0.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:var(--accent);padding:6px 14px;border-radius:100px;font-size:0.78rem;font-weight:600;font-family:var(--mono);margin-bottom:24px;text-transform:uppercase;letter-spacing:0.05em;}
+    .hero h1{font-size:clamp(2rem,6vw,3.8rem);font-weight:800;line-height:1.15;color:var(--white);margin-bottom:20px;}
+    .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero-sub{font-size:1.1rem;color:var(--text2);max-width:560px;margin:0 auto 40px;font-weight:300;}
+    .hero-search{max-width:540px;margin:0 auto 48px;position:relative;}
+    .hero-search input{width:100%;background:var(--card);border:1.5px solid var(--border-bright);border-radius:100px;padding:15px 56px 15px 22px;font-family:var(--font);font-size:1rem;color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+    .hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,0.15);}
+    .hero-search input::placeholder{color:var(--text3);}
+    .hero-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--accent);border:none;width:40px;height:40px;border-radius:100px;color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+    #search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);border:1px solid var(--border-bright);border-radius:var(--radius);box-shadow:var(--shadow);display:none;z-index:50;overflow:hidden;}
+    #search-results.open{display:block;}
+    .sr-item{padding:11px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;transition:background 0.15s;}
+    .sr-item:hover{background:var(--card-hover);}
+    .sr-name{font-size:0.875rem;font-weight:500;color:var(--white);}
+    .sr-desc{font-size:0.75rem;color:var(--text3);}
+    .hero-stats{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;}
+    .hero-stat strong{display:block;font-size:1.7rem;font-weight:800;color:var(--white);font-family:var(--mono);}
+    .hero-stat span{font-size:0.82rem;color:var(--text3);}
+
+    /* ===== MAIN CONTENT ===== */
+    main{max-width:1200px;margin:0 auto;padding:0 24px;}
+    .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;margin-top:52px;flex-wrap:wrap;gap:8px;}
+    .section-header h2{font-size:1.5rem;font-weight:700;color:var(--white);}
+    .section-header h2 span{color:var(--accent);}
+    .see-all{color:var(--accent);text-decoration:none;font-size:0.875rem;font-weight:500;}
+    .see-all:hover{text-decoration:underline;}
+
+    /* ===== TOOLS GRID ===== */
+    .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px;}
+    .tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;border-top:3px solid transparent;}
+    .tool-card:hover{background:var(--card-hover);border-color:var(--border-bright);transform:translateY(-2px);box-shadow:var(--shadow);}
+    .tool-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+    .tool-card h3{font-size:0.95rem;font-weight:600;color:var(--white);line-height:1.3;}
+    .tool-card p{font-size:0.835rem;color:var(--text2);line-height:1.5;flex:1;}
+    .tool-badge{display:inline-flex;align-items:center;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);color:var(--accent);padding:3px 9px;border-radius:100px;font-size:0.72rem;font-weight:600;width:fit-content;}
+    .tool-badge.green{background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2);color:var(--accent3);}
+    .tool-badge.amber{background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);color:var(--accent4);}
+    .tool-arrow{color:var(--text3);align-self:flex-end;transition:color 0.2s,transform 0.2s;}
+    .tool-card:hover .tool-arrow{color:var(--accent);transform:translateX(3px);}
+
+    /* ===== CATEGORIES ===== */
+    .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:52px;}
+    .cat-chip{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;cursor:pointer;color:var(--text2);font-size:0.84rem;font-weight:500;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .cat-chip:hover{border-color:var(--accent);color:var(--white);background:var(--card-hover);}
+    .cat-chip span{font-size:1.4rem;}
+
+    /* ===== WHY ===== */
+    .why-section{margin:64px 0;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+    @media(max-width:768px){.why-section{grid-template-columns:1fr;gap:28px;}}
+    .why-content h2{font-size:1.7rem;font-weight:800;color:var(--white);margin-bottom:14px;line-height:1.25;}
+    .why-content p{color:var(--text2);margin-bottom:20px;font-size:0.9rem;}
+    .why-points{display:flex;flex-direction:column;gap:10px;}
+    .why-point{display:flex;align-items:flex-start;gap:10px;}
+    .why-point-icon{width:26px;height:26px;flex-shrink:0;background:rgba(0,212,255,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;}
+    .why-point-text strong{display:block;color:var(--white);font-size:0.875rem;margin-bottom:1px;}
+    .why-point-text span{font-size:0.8rem;color:var(--text3);}
+    .why-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+    .calc-preview{display:flex;flex-direction:column;gap:12px;}
+    .calc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid var(--border);}
+    .calc-row label{font-size:0.83rem;color:var(--text2);}
+    .calc-row .calc-val{font-family:var(--mono);font-size:0.9rem;font-weight:500;color:var(--accent);}
+    .calc-result{background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(124,58,237,0.1));border:1px solid rgba(0,212,255,0.25);border-radius:var(--radius);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+    .calc-result span{font-size:0.83rem;color:var(--text2);}
+    .calc-result strong{font-family:var(--mono);font-size:1.35rem;color:var(--accent3);}
+
+    /* ===== FAQ ===== */
+    .faq-section{margin:64px 0;}
+    .faq-section h2{font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:24px;}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    @media(max-width:620px){.faq-grid{grid-template-columns:1fr;}}
+    .faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;}
+    .faq-item h3{font-size:0.92rem;font-weight:600;color:var(--white);margin-bottom:7px;}
+    .faq-item p{font-size:0.845rem;color:var(--text2);line-height:1.6;}
+
+    /* ===== AD SLOTS ===== */
+    .ad-label{font-size:0.63rem;color:var(--text3);display:block;text-align:center;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.1em;}
+    .ad-slot{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--radius-sm);min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.75rem;}
+    .ad-slot-250{min-height:250px;}
+
+    /* ===== CALCULATOR PAGES ===== */
+    .page-header{background:radial-gradient(ellipse 70% 50% at 50% 0%,var(--page-glow,rgba(0,212,255,0.1)) 0%,transparent 60%),var(--bg);padding:48px 24px 40px;text-align:center;}
+    .breadcrumb{display:flex;align-items:center;justify-content:center;gap:6px;font-size:0.78rem;color:var(--text3);margin-bottom:16px;flex-wrap:wrap;}
+    .breadcrumb span.link{cursor:pointer;color:var(--text3);transition:color 0.2s;}
+    .breadcrumb span.link:hover{color:var(--accent);}
+    .page-header h1{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:800;color:var(--white);margin-bottom:10px;}
+    .page-header h1 em{font-style:normal;color:var(--page-accent,var(--accent));}
+    .page-header p{color:var(--text2);max-width:520px;margin:0 auto;font-size:0.95rem;}
+    .calc-layout{max-width:1100px;margin:0 auto;padding:32px 24px 64px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start;}
+    @media(max-width:860px){.calc-layout{grid-template-columns:1fr;}}
+    .calc-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+    .calc-box h2{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:20px;}
+    .form-group{margin-bottom:16px;}
+    .form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:6px;}
+    .form-group label small{font-weight:400;color:var(--text3);}
+    .input-wrap{position:relative;}
+    .input-wrap input,.input-wrap select{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 46px 12px 14px;font-family:var(--font);font-size:0.975rem;font-weight:500;color:var(--white);outline:none;transition:border-color 0.2s,box-shadow 0.2s;-webkit-appearance:none;}
+    .input-wrap input:focus,.input-wrap select:focus{border-color:var(--page-accent,var(--accent));box-shadow:0 0 0 3px var(--page-glow,rgba(0,212,255,0.12));}
+    .input-suffix{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:0.82rem;color:var(--text3);font-family:var(--mono);pointer-events:none;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    @media(max-width:480px){.form-row{grid-template-columns:1fr;}}
+    .calc-btn{width:100%;padding:14px;background:var(--btn-grad,linear-gradient(135deg,#00d4ff,#0099cc));color:var(--bg);font-family:var(--font);font-size:1rem;font-weight:700;border:none;border-radius:var(--radius-sm);cursor:pointer;margin-top:6px;transition:opacity 0.2s,transform 0.1s;}
+    .calc-btn:hover{opacity:0.9;}
+    .calc-btn:active{transform:scale(0.99);}
+    .result-box{margin-top:24px;display:none;}
+    .result-box.visible{display:block;}
+    .result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+    .result-row:last-of-type{border-bottom:none;}
+    .result-row .lbl{font-size:0.875rem;color:var(--text2);}
+    .result-row .val{font-family:var(--mono);font-size:0.92rem;font-weight:500;color:var(--text);}
+    .result-row.neg .val{color:#f87171;}
+    .result-total{background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(124,58,237,0.08));border:1px solid rgba(0,212,255,0.25);border-radius:var(--radius);padding:16px 20px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;}
+    .result-total .lbl{font-size:0.875rem;color:var(--text2);}
+    .result-total-val strong{display:block;font-family:var(--mono);font-size:1.75rem;font-weight:700;color:var(--accent3);}
+    .result-total-val span{font-size:0.75rem;color:var(--text3);font-family:var(--mono);}
+    .result-tabs{display:flex;gap:6px;margin-bottom:12px;}
+    .result-tab{padding:5px 13px;border-radius:100px;font-size:0.78rem;font-weight:600;cursor:pointer;border:none;font-family:var(--font);background:var(--bg3);color:var(--text2);transition:all 0.15s;}
+    .result-tab.active{background:var(--accent);color:var(--bg);}
+    .result-note{font-size:0.73rem;color:var(--text3);margin-top:12px;line-height:1.5;}
+    .sidebar{display:flex;flex-direction:column;gap:16px;}
+    .sidebar-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+    .sidebar-card h3{font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:12px;}
+    .tramos-table{width:100%;border-collapse:collapse;font-size:0.78rem;}
+    .tramos-table th{text-align:left;padding:6px 8px;color:var(--text3);font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);}
+    .tramos-table td{padding:7px 8px;border-bottom:1px solid rgba(30,45,71,0.4);color:var(--text2);}
+    .tramos-table tr:last-child td{border-bottom:none;}
+    .tramos-table .pct{color:var(--accent);font-family:var(--mono);font-weight:600;}
+    .quick-links{display:flex;flex-direction:column;gap:5px;}
+    .quick-link-btn{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:var(--radius-sm);background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:0.845rem;cursor:pointer;transition:all 0.2s;font-family:var(--font);}
+    .quick-link-btn:hover{border-color:var(--accent);color:var(--white);}
+    .content-area{max-width:1100px;margin:0 auto;padding:0 24px 64px;}
+    .content-section h2{font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:14px;margin-top:44px;}
+    .content-section h3{font-size:1rem;font-weight:600;color:var(--white);margin:18px 0 8px;}
+    .content-section p{color:var(--text2);font-size:0.875rem;line-height:1.8;margin-bottom:10px;}
+    .content-section ul{color:var(--text2);font-size:0.875rem;line-height:1.8;margin-left:18px;margin-bottom:10px;}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0;}
+    .info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;}
+    .info-card strong{display:block;font-family:var(--mono);font-size:1.25rem;color:var(--accent);margin-bottom:3px;}
+    .info-card span{font-size:0.78rem;color:var(--text3);}
+
+    /* IVA types */
+    .iva-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+    .iva-type-btn{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;cursor:pointer;transition:all 0.2s;font-family:var(--font);}
+    .iva-type-btn:hover{border-color:var(--accent3);background:var(--card-hover);}
+    .iva-type-btn.active{border-color:var(--accent3);background:rgba(16,185,129,0.1);}
+    .iva-type-btn .pct{font-size:1.5rem;font-weight:800;font-family:var(--mono);color:var(--accent3);display:block;}
+    .iva-type-btn .lbl{font-size:0.72rem;color:var(--text3);margin-top:2px;}
+    .iva-type-btn.active .lbl{color:var(--accent3);}
+    .direction-toggle{display:flex;gap:0;margin-bottom:22px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px;}
+    .dir-btn{flex:1;padding:9px;text-align:center;cursor:pointer;border-radius:calc(var(--radius-sm) - 2px);font-family:var(--font);font-size:0.82rem;font-weight:500;border:none;background:none;color:var(--text2);transition:all 0.2s;}
+    .dir-btn.active{background:var(--accent3);color:var(--bg);font-weight:700;}
+    .results-grid-iva{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;}
+    @media(max-width:480px){.results-grid-iva{grid-template-columns:1fr;}}
+    .rc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;}
+    .rc.hl{background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(5,150,105,0.08));border-color:rgba(16,185,129,0.35);}
+    .rc .rc-label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px;}
+    .rc .rc-value{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--white);}
+    .rc.hl .rc-value{color:var(--accent3);}
+    .rc .rc-sub{font-size:0.7rem;color:var(--text3);margin-top:3px;}
+
+    /* Hipoteca */
+    input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border-bright);outline:none;margin-top:8px;}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent4);cursor:pointer;border:2px solid var(--bg);}
+    .range-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text3);margin-top:3px;font-family:var(--mono);}
+    .summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;}
+    @media(max-width:400px){.summary-grid{grid-template-columns:1fr;}}
+    .sc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;text-align:center;}
+    .sc.main{background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(217,119,6,0.08));border-color:rgba(245,158,11,0.35);grid-column:1/-1;}
+    .sc .s-label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+    .sc .s-value{font-family:var(--mono);font-size:1.35rem;font-weight:700;color:var(--white);}
+    .sc.main .s-value{font-size:1.9rem;color:var(--accent4);}
+    .sc .s-sub{font-size:0.7rem;color:var(--text3);margin-top:2px;}
+    .amort-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:10px 0;border-top:1px solid var(--border);margin-top:6px;}
+    .amort-toggle span{font-size:0.845rem;font-weight:600;color:var(--text2);}
+    .amort-toggle .chev{transition:transform 0.2s;font-size:0.75rem;}
+    .amort-toggle.open .chev{transform:rotate(180deg);}
+    .amort-wrap{overflow:auto;margin-top:6px;display:none;max-height:280px;}
+    .amort-wrap.open{display:block;}
+    .amort-table{width:100%;border-collapse:collapse;font-size:0.76rem;}
+    .amort-table th{position:sticky;top:0;background:var(--bg2);padding:7px 9px;text-align:right;font-size:0.68rem;color:var(--text3);text-transform:uppercase;border-bottom:1px solid var(--border);}
+    .amort-table th:first-child{text-align:left;}
+    .amort-table td{padding:6px 9px;text-align:right;border-bottom:1px solid rgba(30,45,71,0.3);color:var(--text2);font-family:var(--mono);}
+    .amort-table td:first-child{text-align:left;font-family:var(--font);}
+    .cap-col{color:var(--accent3)!important;}
+    .int-col{color:#f87171!important;}
+
+    /* Legal */
+    .legal-container{max-width:780px;margin:0 auto;padding:44px 24px 72px;}
+    .legal-header{margin-bottom:32px;}
+    .legal-header h1{font-size:1.9rem;font-weight:800;color:var(--white);margin-bottom:6px;}
+    .legal-header p{color:var(--text3);font-size:0.84rem;}
+    .legal-nav-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px;}
+    .lpill{padding:7px 15px;border-radius:100px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:0.83rem;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .lpill:hover,.lpill.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.08);}
+    .legal-section{display:none;}
+    .legal-section.active{display:block;}
+    .legal-section h2{font-size:1.1rem;font-weight:700;color:var(--white);margin:26px 0 10px;padding-top:14px;border-top:1px solid var(--border);}
+    .legal-section h2:first-child{border-top:none;margin-top:0;}
+    .legal-section p{color:var(--text2);font-size:0.875rem;line-height:1.8;margin-bottom:10px;}
+    .legal-section ul{color:var(--text2);font-size:0.875rem;line-height:1.8;margin-left:18px;margin-bottom:10px;}
+    .legal-section a{color:var(--accent);}
+
+    /* ===== FOOTER ===== */
+    footer{background:var(--bg2);border-top:1px solid var(--border);margin-top:64px;}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:48px 24px 28px;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+    @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px;}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+    .footer-brand p{font-size:0.845rem;color:var(--text3);margin-top:10px;line-height:1.6;max-width:260px;}
+    .footer-col h4{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:12px;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+    .footer-col button.flink{background:none;border:none;color:var(--text2);font-family:var(--font);font-size:0.845rem;cursor:pointer;text-align:left;padding:0;transition:color 0.2s;}
+    .footer-col button.flink:hover{color:var(--accent);}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:var(--text3);}
+
+    /* ===== GUIDES PAGE ===== */
+    .guides-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+    .guide-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;cursor:pointer;transition:all 0.25s;}
+    .guide-card:hover{border-color:var(--border-bright);background:var(--card-hover);transform:translateY(-2px);box-shadow:var(--shadow);}
+    .guide-tag{display:inline-block;padding:3px 9px;border-radius:4px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;}
+    .guide-card h3{font-size:0.95rem;font-weight:600;color:var(--white);margin-bottom:7px;line-height:1.4;}
+    .guide-card p{font-size:0.835rem;color:var(--text2);}
+    .guide-meta{display:flex;align-items:center;gap:6px;margin-top:13px;font-size:0.75rem;color:var(--text3);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .fade-up{animation:fadeUp 0.45s ease both;}
+    .fade-up-d1{animation-delay:0.1s;}.fade-up-d2{animation-delay:0.2s;}.fade-up-d3{animation-delay:0.3s;}
+
+    /* ===== REF TABLES ===== */
+    .ref-table{width:100%;border-collapse:collapse;margin:12px 0;}
+    .ref-table th{text-align:left;padding:9px 11px;font-size:0.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);background:var(--bg3);}
+    .ref-table td{padding:9px 11px;border-bottom:1px solid rgba(30,45,71,0.4);font-size:0.845rem;color:var(--text2);}
+    .ref-table tr:last-child td{border-bottom:none;}
+    .iva-pct{font-family:var(--mono);font-weight:700;padding:2px 7px;border-radius:4px;}
+    .iva-21{background:rgba(0,212,255,0.1);color:var(--accent);}
+    .iva-10{background:rgba(16,185,129,0.1);color:var(--accent3);}
+    .iva-4{background:rgba(245,158,11,0.1);color:var(--accent4);}
+  </style>
+</head>
+<body>
+
+<!-- Cookie Banner -->
+<div id="cookie-banner">
+  <p>Usamos cookies propias y de terceros para analítica y publicidad. <span style="cursor:pointer;color:var(--accent)" onclick="goPage('legal')">Más info</span></p>
+  <button class="btn-cookie" onclick="document.getElementById('cookie-banner').style.display='none'">Aceptar</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goPage('home')">
+      <span class="logo-icon">🧮</span>Calcu<span>Fácil</span>
+    </div>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><button onclick="goPage('salario')">Salario Neto</button></li>
+      <li><button onclick="goPage('iva')">IVA</button></li>
+      <li><button onclick="goPage('hipoteca')">Hipoteca</button></li>
+      <li><button onclick="goPage('herramientas')">Herramientas</button></li>
+      <li><button onclick="goPage('guias')" class="nav-cta">Guías</button></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">✦ Actualizado 2025 · Gratis · Sin registro</div>
+    <h1 class="fade-up">Las calculadoras que<br>España realmente <em>necesita</em></h1>
+    <p class="hero-sub fade-up fade-up-d1">Salario neto, IRPF, IVA, hipoteca y 30+ herramientas más. Resultados instantáneos, actualizados y precisos.</p>
+    <div class="hero-search fade-up fade-up-d2">
+      <input type="search" id="hero-search-input" placeholder="Busca una calculadora… (ej: IVA, hipoteca, salario)" autocomplete="off">
+      <button>🔍</button>
+      <div id="search-results"></div>
+    </div>
+    <div class="hero-stats fade-up fade-up-d3">
+      <div class="hero-stat"><strong>35+</strong><span>herramientas</span></div>
+      <div class="hero-stat"><strong>2,5M+</strong><span>cálculos realizados</span></div>
+      <div class="hero-stat"><strong>2025</strong><span>actualizado</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>gratuito</span></div>
+    </div>
+  </section>
+
+  <div style="max-width:1200px;margin:20px auto;padding:0 24px">
+    <span class="ad-label">Publicidad</span>
+    <div class="ad-slot">[Google AdSense — Banner 728×90]</div>
+  </div>
+
+  <main>
+    <div class="section-header" id="herramientas-home">
+      <h2>Herramientas <span>más usadas</span></h2>
+      <span class="see-all" onclick="goPage('herramientas')">Ver todas →</span>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="goPage('salario')" style="border-top-color:#00d4ff">
+        <div class="tool-icon" style="background:rgba(0,212,255,0.1)">💰</div>
+        <div class="tool-badge">⚡ Más popular</div>
+        <h3>Calculadora de Salario Neto</h3>
+        <p>Calcula cuánto cobras realmente cada mes. Introduce tu bruto y obtén el neto con IRPF y SS al instante.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+      <div class="tool-card" onclick="goPage('irpf')" style="border-top-color:#7c3aed">
+        <div class="tool-icon" style="background:rgba(124,58,237,0.1)">📊</div>
+        <div class="tool-badge">⚡ Popular</div>
+        <h3>Calculadora de IRPF 2025</h3>
+        <p>Descubre tu porcentaje de retención según salario. Tramos actualizados 2025.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+      <div class="tool-card" onclick="goPage('iva')" style="border-top-color:#10b981">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🧾</div>
+        <div class="tool-badge green">✓ Actualizado</div>
+        <h3>Calculadora de IVA</h3>
+        <p>Añade o resta IVA al 21%, 10% o 4% sobre cualquier importe con desglose completo.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+      <div class="tool-card" onclick="goPage('hipoteca')" style="border-top-color:#f59e0b">
+        <div class="tool-icon" style="background:rgba(245,158,11,0.1)">🏠</div>
+        <div class="tool-badge">⚡ Popular</div>
+        <h3>Calculadora de Hipoteca</h3>
+        <p>Calcula tu cuota mensual con tabla de amortización completa y coste total.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+      <div class="tool-card" onclick="goPage('porcentaje')" style="border-top-color:#ec4899">
+        <div class="tool-icon" style="background:rgba(236,72,153,0.1)">%</div>
+        <div class="tool-badge green">✓ Gratis</div>
+        <h3>Calculadora de Porcentaje</h3>
+        <p>¿Qué % es X de Y? Descuentos, aumentos y variaciones al instante.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+      <div class="tool-card" onclick="goPage('imc')" style="border-top-color:#06b6d4">
+        <div class="tool-icon" style="background:rgba(6,182,212,0.1)">⚖️</div>
+        <div class="tool-badge amber">★ Renovada</div>
+        <h3>Calculadora de IMC</h3>
+        <p>Calcula tu Índice de Masa Corporal con clasificación OMS y peso ideal.</p>
+        <span class="tool-arrow">→</span>
+      </div>
+    </div>
+
+    <div style="margin:36px 0">
+      <span class="ad-label">Publicidad</span>
+      <div class="ad-slot">[Google AdSense — In-Content Adaptable]</div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section-header"><h2>Explorar por <span>categoría</span></h2></div>
+    <div class="cat-grid">
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>🏛️</span>Fiscal y laboral</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>💳</span>Finanzas</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>❤️</span>Salud</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>➗</span>Matemáticas</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>📆</span>Fechas y tiempo</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>🔄</span>Conversores</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>🏡</span>Vivienda</div>
+      <div class="cat-chip" onclick="goPage('herramientas')"><span>📈</span>Negocios</div>
+    </div>
+
+    <!-- Why section -->
+    <div class="why-section">
+      <div class="why-content">
+        <h2>¿Por qué usar CalcuFácil?</h2>
+        <p>Diseñado para dar respuestas útiles en segundos, sin distracciones y sin complicaciones.</p>
+        <div class="why-points">
+          <div class="why-point"><div class="why-point-icon">✓</div><div class="why-point-text"><strong>Datos fiscales actualizados 2025</strong><span>Tramos IRPF y cotizaciones SS vigentes.</span></div></div>
+          <div class="why-point"><div class="why-point-icon">⚡</div><div class="why-point-text"><strong>Resultados instantáneos</strong><span>Cálculo en tiempo real mientras escribes.</span></div></div>
+          <div class="why-point"><div class="why-point-icon">📱</div><div class="why-point-text"><strong>Optimizado para móvil</strong><span>Interfaz fluida en cualquier dispositivo.</span></div></div>
+          <div class="why-point"><div class="why-point-icon">🔒</div><div class="why-point-text"><strong>Sin registro ni datos personales</strong><span>Tus cálculos son tuyos. 100% privado.</span></div></div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <p style="font-size:0.72rem;color:var(--text3);margin-bottom:12px;font-family:var(--mono)">// Vista previa: Salario Neto</p>
+        <div class="calc-preview">
+          <div class="calc-row"><label>Salario bruto anual</label><span class="calc-val">28.000 €</span></div>
+          <div class="calc-row"><label>Retención IRPF</label><span class="calc-val">− 4.060 €</span></div>
+          <div class="calc-row"><label>Seguridad Social</label><span class="calc-val">− 1.778 €</span></div>
+          <div class="calc-result"><span>💰 Neto anual</span><strong>22.162 €</strong></div>
+          <div style="text-align:center;margin-top:2px"><span style="color:var(--accent);font-size:0.82rem;cursor:pointer" onclick="goPage('salario')">Calcular el tuyo ahora →</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guides preview -->
+    <div class="section-header"><h2>Guías y <span>artículos</span></h2><span class="see-all" onclick="goPage('guias')">Ver todas →</span></div>
+    <div class="guides-grid">
+      <div class="guide-card" onclick="goPage('guias')">
+        <span class="guide-tag" style="background:rgba(0,212,255,0.1);color:var(--accent)">Laboral</span>
+        <h3>Cómo calcular tu salario neto desde el bruto en 2025</h3>
+        <p>Guía paso a paso: IRPF, Seguridad Social y cuánto recibes realmente en tu cuenta.</p>
+        <div class="guide-meta">📖 8 min · Enero 2025</div>
+      </div>
+      <div class="guide-card" onclick="goPage('guias')">
+        <span class="guide-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa">Fiscal</span>
+        <h3>Tramos del IRPF 2025: tabla completa y cómo funciona</h3>
+        <p>Todos los tramos explicados con ejemplos reales para cada nivel salarial.</p>
+        <div class="guide-meta">📖 12 min · Enero 2025</div>
+      </div>
+      <div class="guide-card" onclick="goPage('guias')">
+        <span class="guide-tag" style="background:rgba(16,185,129,0.1);color:var(--accent3)">IVA</span>
+        <h3>Tipos de IVA en España: 21%, 10%, 4% y cuándo aplica</h3>
+        <p>Guía definitiva sobre el IVA: qué productos llevan cada tipo y cómo calcularlo.</p>
+        <div class="guide-meta">📖 6 min · 2025</div>
+      </div>
+    </div>
+
+    <div style="margin:44px 0 0">
+      <span class="ad-label">Publicidad</span>
+      <div class="ad-slot">[Google AdSense — Nativo 336×280]</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq-grid">
+        <div class="faq-item"><h3>¿Son gratuitas todas las calculadoras? ✦</h3><p>Sí, el 100% de las herramientas de CalcuFácil son completamente gratuitas, sin registro ni suscripción.</p></div>
+        <div class="faq-item"><h3>¿Con qué año fiscal están actualizadas? ✦</h3><p>Actualizadas con los tramos del IRPF y normativa vigente en 2025, incluyendo las últimas modificaciones de la AEAT.</p></div>
+        <div class="faq-item"><h3>¿Son exactos los resultados? ✦</h3><p>Los resultados son orientativos y muy precisos para situaciones estándar. Para casos complejos, consulta a un asesor fiscal.</p></div>
+        <div class="faq-item"><h3>¿Guardáis mis datos? ✦</h3><p>No. Todos los cálculos se realizan en tu navegador. No enviamos ni almacenamos ningún dato introducido.</p></div>
+        <div class="faq-item"><h3>¿Puedo usarlo desde el móvil? ✦</h3><p>Sí, la web está diseñada mobile-first y es completamente responsive. Funciona perfectamente en cualquier dispositivo.</p></div>
+        <div class="faq-item"><h3>¿Con qué frecuencia se actualiza? ✦</h3><p>Actualizamos al inicio de cada año fiscal y cuando la normativa cambia para garantizar resultados precisos.</p></div>
+      </div>
+    </div>
+
+    <!-- SEO block -->
+    <section style="margin:48px 0;padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <h2 style="font-size:1.25rem;color:var(--white);margin-bottom:12px">Calculadoras online para España: herramientas útiles y gratuitas</h2>
+      <p style="color:var(--text2);font-size:0.875rem;line-height:1.8;margin-bottom:10px">CalcuFácil es el portal de referencia en España para cálculos fiscales, laborales y financieros. Nuestras calculadoras te permiten obtener resultados precisos en segundos, sin complicaciones y sin necesidad de registro.</p>
+      <p style="color:var(--text2);font-size:0.875rem;line-height:1.8">La <strong style="color:var(--text)">calculadora de salario neto</strong> es nuestra herramienta más utilizada: con solo tu <strong style="color:var(--text)">salario bruto</strong>, calculas automáticamente la retención de <strong style="color:var(--text)">IRPF</strong>, las cotizaciones a la <strong style="color:var(--text)">Seguridad Social</strong> y tu salario neto mensual y anual. También puedes calcular el <strong style="color:var(--text)">IVA al 21%</strong>, la cuota de tu <strong style="color:var(--text)">hipoteca</strong>, tu <strong style="color:var(--text)">IMC</strong> y mucho más.</p>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== PAGE: SALARIO NETO ==================== -->
+<div id="page-salario" class="page">
+  <div class="page-header" style="--page-glow:rgba(0,212,255,0.1);--page-accent:#00d4ff">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Fiscal</span> › <span>Salario Neto</span></div>
+    <h1>Calculadora de <em>Salario Neto</em> 2025</h1>
+    <p>Calcula cuánto cobras en mano a partir de tu salario bruto. IRPF y Seguridad Social actualizados 2025.</p>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:12px 24px 0"><span class="ad-label">Publicidad</span><div class="ad-slot">[Google AdSense — Banner]</div></div>
+  <div class="calc-layout" style="--page-accent:#00d4ff;--page-glow:rgba(0,212,255,0.12);--btn-grad:linear-gradient(135deg,#00d4ff,#0099cc)">
+    <div>
+      <div class="calc-box">
+        <h2>📊 Introduce tus datos</h2>
+        <div class="form-group"><label>Salario bruto anual <small>(antes de impuestos)</small></label><div class="input-wrap"><input type="number" id="s-bruto" value="28000" min="0" oninput="calcSalario()"><span class="input-suffix">€/año</span></div></div>
+        <div class="form-row">
+          <div class="form-group"><label>Pagas anuales</label><div class="input-wrap"><select id="s-pagas" onchange="calcSalario()"><option value="12">12 pagas</option><option value="14" selected>14 pagas</option></select></div></div>
+          <div class="form-group"><label>Situación familiar</label><div class="input-wrap"><select id="s-sit" onchange="calcSalario()"><option value="0" selected>Soltero/a sin hijos</option><option value="1">Con 1 hijo/a</option><option value="2">Con 2 hijos/as</option><option value="3">Con 3+ hijos</option></select></div></div>
+        </div>
+        <button class="calc-btn" onclick="calcSalario()">🧮 Calcular salario neto</button>
+        <div class="result-box visible" id="s-result">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px">
+            <strong style="font-size:0.9rem;color:var(--text2)">Resultado</strong>
+            <div class="result-tabs">
+              <button class="result-tab active" onclick="setSTab('anual',this)">Anual</button>
+              <button class="result-tab" onclick="setSTab('mensual',this)">Mensual</button>
+            </div>
+          </div>
+          <div id="s-tab-anual">
+            <div class="result-row"><span class="lbl">Salario bruto</span><span class="val" id="s-r-bruto-a">—</span></div>
+            <div class="result-row neg"><span class="lbl">🔻 Retención IRPF (<span id="s-r-pct">—</span>)</span><span class="val" id="s-r-irpf-a">—</span></div>
+            <div class="result-row neg"><span class="lbl">🔻 Seg. Social (6,35%)</span><span class="val" id="s-r-ss-a">—</span></div>
+            <div class="result-total"><span class="lbl">💰 Salario neto anual</span><div class="result-total-val"><strong id="s-r-neto-a">—</strong><span id="s-r-paga">—</span></div></div>
+          </div>
+          <div id="s-tab-mensual" style="display:none">
+            <div class="result-row"><span class="lbl">Bruto mensual</span><span class="val" id="s-r-bruto-m">—</span></div>
+            <div class="result-row neg"><span class="lbl">🔻 IRPF mensual</span><span class="val" id="s-r-irpf-m">—</span></div>
+            <div class="result-row neg"><span class="lbl">🔻 Seg. Social mensual</span><span class="val" id="s-r-ss-m">—</span></div>
+            <div class="result-total"><span class="lbl">💰 Neto mensual</span><div class="result-total-val"><strong id="s-r-neto-m">—</strong><span>en mano</span></div></div>
+          </div>
+          <p class="result-note">⚠️ Resultado orientativo. No incluye deducciones autonómicas ni situaciones especiales.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <h2>Cómo calcular el salario neto en España (2025)</h2>
+        <p>El <strong>salario neto</strong> es lo que realmente recibes en tu cuenta. Para obtenerlo, se restan al <strong>salario bruto</strong> dos conceptos: la <strong>retención de IRPF</strong> y las <strong>cotizaciones a la Seguridad Social</strong> a cargo del trabajador (6,35%).</p>
+        <h3>Tramos del IRPF 2025</h3>
+        <ul>
+          <li>Hasta 12.450 €: <strong>19%</strong></li>
+          <li>De 12.450 € a 20.200 €: <strong>24%</strong></li>
+          <li>De 20.200 € a 35.200 €: <strong>30%</strong></li>
+          <li>De 35.200 € a 60.000 €: <strong>37%</strong></li>
+          <li>Más de 60.000 €: <strong>45-47%</strong></li>
+        </ul>
+        <h3>Cotizaciones del trabajador a la SS</h3>
+        <p>Contingencias comunes (4,70%) + Desempleo (1,55%) + Formación profesional (0,10%) = <strong>6,35%</strong> del salario bruto.</p>
+        <div class="faq-item" style="margin-top:16px"><h3>¿Por qué mi nómina puede diferir del resultado?</h3><p>Puede haber diferencias por deducciones autonómicas, percepciones en especie u otras circunstancias personales. La calculadora ofrece la estimación estándar sin circunstancias especiales.</p></div>
+        <div class="faq-item" style="margin-top:8px"><h3>¿Cuál es el SMI neto en 2025?</h3><p>El SMI bruto en 2025 es de 1.184 €/mes en 14 pagas. El neto aproximado ronda los 1.050–1.100 € mensuales.</p></div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div><span class="ad-label">Publicidad</span><div class="ad-slot ad-slot-250">[AdSense 300×250]</div></div>
+      <div class="sidebar-card">
+        <h3>📊 Tramos IRPF 2025</h3>
+        <table class="tramos-table">
+          <thead><tr><th>Hasta</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td>12.450 €</td><td class="pct">19%</td></tr>
+            <tr><td>20.200 €</td><td class="pct">24%</td></tr>
+            <tr><td>35.200 €</td><td class="pct">30%</td></tr>
+            <tr><td>60.000 €</td><td class="pct">37%</td></tr>
+            <tr><td>300.000 €</td><td class="pct">45%</td></tr>
+            <tr><td>Más de 300k</td><td class="pct">47%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sidebar-card">
+        <h3>🔗 Relacionadas</h3>
+        <div class="quick-links">
+          <button class="quick-link-btn" onclick="goPage('iva')">🧾 Calculadora IVA</button>
+          <button class="quick-link-btn" onclick="goPage('hipoteca')">🏠 Hipoteca</button>
+          <button class="quick-link-btn" onclick="goPage('porcentaje')">% Porcentaje</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== PAGE: IVA ==================== -->
+<div id="page-iva" class="page">
+  <div class="page-header" style="--page-glow:rgba(16,185,129,0.1);--page-accent:#10b981">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Fiscal</span> › <span>Calculadora IVA</span></div>
+    <h1>Calculadora de <em>IVA</em> 2025</h1>
+    <p>Añade o quita IVA al 21%, 10% o 4%. Resultado instantáneo con desglose completo.</p>
+  </div>
+  <div class="calc-layout" style="--page-accent:#10b981;--page-glow:rgba(16,185,129,0.12);--btn-grad:linear-gradient(135deg,#10b981,#059669)">
+    <div>
+      <div class="calc-box">
+        <h2>🧾 Calcula el IVA</h2>
+        <div class="iva-type-grid">
+          <button class="iva-type-btn active" onclick="setIVA(21,this)"><span class="pct">21%</span><span class="lbl">IVA General</span></button>
+          <button class="iva-type-btn" onclick="setIVA(10,this)"><span class="pct">10%</span><span class="lbl">IVA Reducido</span></button>
+          <button class="iva-type-btn" onclick="setIVA(4,this)"><span class="pct">4%</span><span class="lbl">Superreducido</span></button>
+        </div>
+        <div class="direction-toggle">
+          <button class="dir-btn active" onclick="setDir('anadir',this)">➕ Añadir IVA</button>
+          <button class="dir-btn" onclick="setDir('quitar',this)">➖ Quitar IVA</button>
+        </div>
+        <div class="form-group">
+          <label id="iva-input-label">Importe sin IVA (base imponible)</label>
+          <div class="input-wrap">
+            <input type="number" id="iva-importe" value="1000" min="0" step="0.01" oninput="calcIVA()">
+            <span class="input-suffix">€</span>
+          </div>
+        </div>
+        <div class="results-grid-iva">
+          <div class="rc"><div class="rc-label">Base imponible</div><div class="rc-value" id="iva-r-base">1.000,00 €</div><div class="rc-sub">Sin IVA</div></div>
+          <div class="rc"><div class="rc-label" id="iva-cuota-label">Cuota IVA (21%)</div><div class="rc-value" id="iva-r-cuota">210,00 €</div><div class="rc-sub">Impuesto</div></div>
+          <div class="rc hl"><div class="rc-label">Total con IVA</div><div class="rc-value" id="iva-r-total">1.210,00 €</div><div class="rc-sub">Precio final</div></div>
+        </div>
+        <p class="result-note" style="text-align:center;margin-top:14px">Cálculo en tiempo real · Tipos IVA España 2025</p>
+      </div>
+      <div class="content-section">
+        <h2>¿Qué tipo de IVA corresponde a cada producto?</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tipo</th><th>%</th><th>Se aplica a…</th></tr></thead>
+          <tbody>
+            <tr><td><strong>General</strong></td><td><span class="iva-pct iva-21">21%</span></td><td>Ropa, electrónica, vehículos, servicios profesionales, telecomunicaciones…</td></tr>
+            <tr><td><strong>Reducido</strong></td><td><span class="iva-pct iva-10">10%</span></td><td>Alimentos no básicos, hostelería, transporte de viajeros, viviendas nuevas…</td></tr>
+            <tr><td><strong>Superreducido</strong></td><td><span class="iva-pct iva-4">4%</span></td><td>Pan, leche, huevos, frutas, libros, medicamentos para uso humano…</td></tr>
+          </tbody>
+        </table>
+        <div class="faq-item" style="margin-top:16px"><h3>¿Cómo se calcula el IVA manualmente?</h3><p>Para añadir: Precio con IVA = Base × (1 + tipo/100). Para quitar: Base = Precio con IVA ÷ (1 + tipo/100).</p></div>
+        <div class="faq-item" style="margin-top:8px"><h3>¿El IVA es igual en Canarias?</h3><p>No. Canarias tiene el IGIC (Impuesto General Indirecto Canario) con tipos distintos al IVA peninsular. Ceuta y Melilla tampoco aplican IVA.</p></div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div><span class="ad-label">Publicidad</span><div class="ad-slot ad-slot-250">[AdSense 300×250]</div></div>
+      <div class="sidebar-card">
+        <h3>🔗 Relacionadas</h3>
+        <div class="quick-links">
+          <button class="quick-link-btn" onclick="goPage('salario')">💰 Salario Neto</button>
+          <button class="quick-link-btn" onclick="goPage('porcentaje')">% Porcentaje</button>
+          <button class="quick-link-btn" onclick="goPage('hipoteca')">🏠 Hipoteca</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== PAGE: HIPOTECA ==================== -->
+<div id="page-hipoteca" class="page">
+  <div class="page-header" style="--page-glow:rgba(245,158,11,0.1);--page-accent:#f59e0b">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Finanzas</span> › <span>Hipoteca</span></div>
+    <h1>Calculadora de <em>Hipoteca</em> 2025</h1>
+    <p>Calcula tu cuota mensual, coste total y tabla de amortización completa.</p>
+  </div>
+  <div class="calc-layout" style="--page-accent:#f59e0b;--page-glow:rgba(245,158,11,0.12);--btn-grad:linear-gradient(135deg,#f59e0b,#d97706)">
+    <div>
+      <div class="calc-box">
+        <h2>🏠 Configura tu hipoteca</h2>
+        <div class="form-group">
+          <label>Importe del préstamo</label>
+          <div class="input-wrap"><input type="number" id="h-capital" value="200000" min="1000" oninput="syncHRange();calcHipoteca()"><span class="input-suffix">€</span></div>
+          <input type="range" id="h-cap-range" min="50000" max="800000" step="5000" value="200000" oninput="syncHInput();calcHipoteca()">
+          <div class="range-labels"><span>50k€</span><span>800k€</span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Tipo de interés anual (TIN)</label><div class="input-wrap"><input type="number" id="h-interes" value="3.5" min="0.1" max="20" step="0.1" oninput="calcHipoteca()"><span class="input-suffix">%</span></div></div>
+          <div class="form-group"><label>Plazo</label><div class="input-wrap"><input type="number" id="h-plazo" value="25" min="1" max="40" oninput="calcHipoteca()"><span class="input-suffix">años</span></div></div>
+        </div>
+        <div class="summary-grid" id="h-summary" style="margin-top:20px">
+          <div class="sc main"><div class="s-label">Cuota mensual</div><div class="s-value" id="h-r-cuota">—</div><div class="s-sub" id="h-r-sub">—</div></div>
+          <div class="sc"><div class="s-label">Total pagado</div><div class="s-value" id="h-r-total">—</div><div class="s-sub">Capital + intereses</div></div>
+          <div class="sc"><div class="s-label">Total intereses</div><div class="s-value" id="h-r-int" style="color:#f87171">—</div><div class="s-sub">Coste financiero</div></div>
+        </div>
+        <div class="amort-toggle" id="h-amort-toggle" onclick="toggleAmort()">
+          <span>📋 Ver tabla de amortización</span><span class="chev">▼</span>
+        </div>
+        <div class="amort-wrap" id="h-amort-wrap">
+          <table class="amort-table">
+            <thead><tr><th>Año</th><th>Cuota total</th><th>Capital</th><th>Intereses</th><th>Pendiente</th></tr></thead>
+            <tbody id="h-amort-body"></tbody>
+          </table>
+        </div>
+        <p class="result-note" style="margin-top:10px">⚠️ Sistema de amortización francés. No incluye comisiones ni seguros obligatorios.</p>
+      </div>
+      <div class="content-section">
+        <h2>Cómo funciona la calculadora de hipoteca</h2>
+        <p>Usamos el <strong>sistema de amortización francés</strong>, el más habitual en España: cuota mensual constante en la que al principio se pagan más intereses y al final más capital.</p>
+        <div class="faq-item" style="margin-top:12px"><h3>¿Hipoteca fija o variable?</h3><p>La <strong>hipoteca fija</strong> mantiene la cuota constante. La <strong>variable</strong> está referenciada al euríbor y puede subir o bajar en cada revisión (semestral o anual).</p></div>
+        <div class="faq-item" style="margin-top:8px"><h3>¿Qué porcentaje financia el banco?</h3><p>En general, los bancos financian hasta el <strong>80% del valor de tasación</strong>. El comprador debe aportar el 20% restante más los gastos de compraventa (10-15% adicional).</p></div>
+        <div class="faq-item" style="margin-top:8px"><h3>¿Qué diferencia hay entre TIN y TAE?</h3><p>El <strong>TIN</strong> es el tipo de interés sin gastos adicionales. El <strong>TAE</strong> incluye todos los gastos y comisiones: es la medida real del coste del préstamo y la que debes comparar entre bancos.</p></div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div><span class="ad-label">Publicidad</span><div class="ad-slot ad-slot-250">[AdSense 300×250]</div></div>
+      <div class="sidebar-card">
+        <h3>💡 Consejos</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;color:var(--text2)">
+          <p>📊 El euríbor es la referencia para hipotecas variables en España.</p>
+          <p>🏦 Los bancos suelen financiar hasta el 80% de tasación.</p>
+          <p>📅 El plazo más habitual en España es de 25–30 años.</p>
+          <p>💰 Reserva un 10–15% extra para gastos de compraventa.</p>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h3>🔗 Relacionadas</h3>
+        <div class="quick-links">
+          <button class="quick-link-btn" onclick="goPage('salario')">💰 Salario Neto</button>
+          <button class="quick-link-btn" onclick="goPage('porcentaje')">% Porcentaje</button>
+          <button class="quick-link-btn" onclick="goPage('iva')">🧾 IVA</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== PAGE: IRPF ==================== -->
+<div id="page-irpf" class="page">
+  <div class="page-header" style="--page-glow:rgba(124,58,237,0.1);--page-accent:#7c3aed">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Fiscal</span> › <span>IRPF</span></div>
+    <h1>Calculadora de <em>IRPF</em> 2025</h1>
+    <p>Calcula tu tipo de retención y cuánto pagas de IRPF según tu salario. Tramos 2025 actualizados.</p>
+  </div>
+  <div class="calc-layout" style="--page-accent:#7c3aed;--page-glow:rgba(124,58,237,0.12);--btn-grad:linear-gradient(135deg,#7c3aed,#6d28d9)">
+    <div>
+      <div class="calc-box">
+        <h2>📊 Calcula tu IRPF</h2>
+        <div class="form-group"><label>Salario bruto anual</label><div class="input-wrap"><input type="number" id="irpf-bruto" value="30000" oninput="calcIRPF()"><span class="input-suffix">€</span></div></div>
+        <div class="result-box visible" id="irpf-result">
+          <div class="info-grid" style="margin-top:20px">
+            <div class="info-card" style="--accent:#7c3aed"><strong id="irpf-r-tipo" style="color:#a78bfa">—</strong><span>Tipo medio IRPF</span></div>
+            <div class="info-card"><strong id="irpf-r-cuota" style="color:#f87171">—</strong><span>Total IRPF anual</span></div>
+            <div class="info-card"><strong id="irpf-r-mensual" style="color:var(--accent3)">—</strong><span>IRPF mensual</span></div>
+          </div>
+          <h3 style="font-size:0.9rem;font-weight:600;color:var(--white);margin:20px 0 12px">Desglose por tramos</h3>
+          <table class="ref-table" id="irpf-tramos-table">
+            <thead><tr><th>Tramo</th><th>Base en tramo</th><th>Tipo</th><th>Cuota</th></tr></thead>
+            <tbody id="irpf-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="content-section">
+        <h2>Cómo funcionan los tramos del IRPF</h2>
+        <p>El IRPF en España es un impuesto <strong>progresivo por tramos</strong>: no todo tu sueldo tributa al mismo tipo. Cada tramo de renta tiene su tipo marginal, y solo pagas ese porcentaje por la parte que cae en ese tramo, no por todo el salario.</p>
+        <p>Por ejemplo, con 30.000 € brutos anuales: el tipo marginal es el 30% (del tramo 20.200–35.200 €), pero el tipo <strong>medio efectivo</strong> que realmente pagas es mucho menor, alrededor del 14-16%.</p>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div><span class="ad-label">Publicidad</span><div class="ad-slot ad-slot-250">[AdSense 300×250]</div></div>
+      <div class="sidebar-card">
+        <h3>🔗 Relacionadas</h3>
+        <div class="quick-links">
+          <button class="quick-link-btn" onclick="goPage('salario')">💰 Salario Neto</button>
+          <button class="quick-link-btn" onclick="goPage('iva')">🧾 IVA</button>
+          <button class="quick-link-btn" onclick="goPage('porcentaje')">% Porcentaje</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PORCENTAJE ==================== -->
+<div id="page-porcentaje" class="page">
+  <div class="page-header" style="--page-glow:rgba(236,72,153,0.1);--page-accent:#ec4899">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Matemáticas</span> › <span>Porcentaje</span></div>
+    <h1>Calculadora de <em>Porcentaje</em></h1>
+    <p>Calcula descuentos, aumentos, variaciones y proporciones. Rápido y gratis.</p>
+  </div>
+  <div style="max-width:800px;margin:0 auto;padding:32px 24px 64px">
+    <div class="calc-box" style="--page-accent:#ec4899;--page-glow:rgba(236,72,153,0.12)">
+      <h2>% Calculadora de porcentaje</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <button class="dir-btn active" id="pct-btn-1" onclick="setPctMode(1)" style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;font-size:0.82rem">¿Qué % es X de Y?</button>
+        <button class="dir-btn" id="pct-btn-2" onclick="setPctMode(2)" style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;font-size:0.82rem">¿Cuánto es el X% de Y?</button>
+      </div>
+      <div id="pct-mode-1">
+        <div class="form-row">
+          <div class="form-group"><label>Valor (X)</label><div class="input-wrap"><input type="number" id="p1-x" value="25" oninput="calcPct1()"></div></div>
+          <div class="form-group"><label>Total (Y)</label><div class="input-wrap"><input type="number" id="p1-y" value="200" oninput="calcPct1()"></div></div>
+        </div>
+        <div class="result-total"><span class="lbl">Resultado</span><div class="result-total-val"><strong id="p1-result" style="color:#ec4899">—</strong><span>del total</span></div></div>
+      </div>
+      <div id="pct-mode-2" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>Porcentaje (%)</label><div class="input-wrap"><input type="number" id="p2-pct" value="15" oninput="calcPct2()"><span class="input-suffix">%</span></div></div>
+          <div class="form-group"><label>Sobre el valor</label><div class="input-wrap"><input type="number" id="p2-val" value="500" oninput="calcPct2()"><span class="input-suffix">€</span></div></div>
+        </div>
+        <div class="result-total"><span class="lbl">Resultado</span><div class="result-total-val"><strong id="p2-result" style="color:#ec4899">—</strong><span>es el X%</span></div></div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm)">
+        <p style="font-size:0.82rem;color:var(--text2);margin-bottom:8px"><strong style="color:var(--white)">Calculadora de descuento</strong></p>
+        <div class="form-row">
+          <div class="form-group"><label>Precio original</label><div class="input-wrap"><input type="number" id="desc-precio" value="100" oninput="calcDescuento()"><span class="input-suffix">€</span></div></div>
+          <div class="form-group"><label>Descuento</label><div class="input-wrap"><input type="number" id="desc-pct" value="20" oninput="calcDescuento()"><span class="input-suffix">%</span></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg2);border-radius:var(--radius-sm)">
+          <span style="font-size:0.84rem;color:var(--text2)">💸 Precio con descuento</span>
+          <strong id="desc-result" style="font-family:var(--mono);color:var(--accent3);font-size:1.1rem">—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: IMC ==================== -->
+<div id="page-imc" class="page">
+  <div class="page-header" style="--page-glow:rgba(6,182,212,0.1);--page-accent:#06b6d4">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Salud</span> › <span>IMC</span></div>
+    <h1>Calculadora de <em>IMC</em></h1>
+    <p>Calcula tu Índice de Masa Corporal según peso y altura. Clasificación OMS y peso ideal.</p>
+  </div>
+  <div style="max-width:800px;margin:0 auto;padding:32px 24px 64px">
+    <div class="calc-box" style="--page-accent:#06b6d4;--page-glow:rgba(6,182,212,0.12)">
+      <h2>⚖️ Calcula tu IMC</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Peso</label><div class="input-wrap"><input type="number" id="imc-peso" value="70" min="20" max="300" oninput="calcIMC()"><span class="input-suffix">kg</span></div></div>
+        <div class="form-group"><label>Altura</label><div class="input-wrap"><input type="number" id="imc-altura" value="175" min="100" max="250" oninput="calcIMC()"><span class="input-suffix">cm</span></div></div>
+      </div>
+      <div id="imc-result" class="result-box visible">
+        <div class="result-total" style="flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px">
+          <span class="lbl">Tu IMC</span>
+          <strong id="imc-valor" style="font-family:var(--mono);font-size:2.5rem;color:#06b6d4">—</strong>
+          <div id="imc-cat" style="font-size:1rem;font-weight:600;color:var(--white)">—</div>
+          <div id="imc-desc" style="font-size:0.83rem;color:var(--text2);max-width:340px">—</div>
+        </div>
+        <div style="margin-top:16px">
+          <p style="font-size:0.82rem;color:var(--text2);margin-bottom:10px"><strong style="color:var(--white)">Clasificación OMS</strong></p>
+          <table class="ref-table">
+            <thead><tr><th>IMC</th><th>Categoría</th></tr></thead>
+            <tbody>
+              <tr><td>Menos de 18,5</td><td>Bajo peso</td></tr>
+              <tr><td>18,5 – 24,9</td><td>Peso normal ✓</td></tr>
+              <tr><td>25,0 – 29,9</td><td>Sobrepeso</td></tr>
+              <tr><td>30,0 – 34,9</td><td>Obesidad grado I</td></tr>
+              <tr><td>35,0 o más</td><td>Obesidad grado II+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="result-note">⚠️ El IMC es una herramienta orientativa. Consulta siempre con un profesional de la salud para una evaluación completa.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: TODAS LAS HERRAMIENTAS ==================== -->
+<div id="page-herramientas" class="page">
+  <div class="page-header" style="--page-glow:rgba(0,212,255,0.08);--page-accent:#00d4ff">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Herramientas</span></div>
+    <h1>Todas las <em>herramientas</em></h1>
+    <p>35+ calculadoras y utilidades organizadas por categoría. Todas gratis y sin registro.</p>
+  </div>
+  <main style="max-width:1200px;margin:0 auto;padding:32px 24px 64px">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px">🏛️ Fiscal y laboral</h2>
+    <div class="tools-grid" style="margin-bottom:36px">
+      <div class="tool-card" onclick="goPage('salario')" style="border-top-color:#00d4ff"><div class="tool-icon" style="background:rgba(0,212,255,0.1)">💰</div><div class="tool-badge">⚡ Popular</div><h3>Calculadora Salario Neto</h3><p>De bruto a neto con IRPF y Seguridad Social 2025.</p><span class="tool-arrow">→</span></div>
+      <div class="tool-card" onclick="goPage('irpf')" style="border-top-color:#7c3aed"><div class="tool-icon" style="background:rgba(124,58,237,0.1)">📊</div><div class="tool-badge">⚡ Popular</div><h3>Calculadora IRPF 2025</h3><p>Tramos, tipo medio y cuota del impuesto sobre la renta.</p><span class="tool-arrow">→</span></div>
+      <div class="tool-card" onclick="goPage('iva')" style="border-top-color:#10b981"><div class="tool-icon" style="background:rgba(16,185,129,0.1)">🧾</div><div class="tool-badge green">✓ Gratis</div><h3>Calculadora IVA</h3><p>Añade o quita IVA al 21%, 10% o 4%.</p><span class="tool-arrow">→</span></div>
+    </div>
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px">💳 Finanzas y vivienda</h2>
+    <div class="tools-grid" style="margin-bottom:36px">
+      <div class="tool-card" onclick="goPage('hipoteca')" style="border-top-color:#f59e0b"><div class="tool-icon" style="background:rgba(245,158,11,0.1)">🏠</div><div class="tool-badge">⚡ Popular</div><h3>Calculadora Hipoteca</h3><p>Cuota, tabla de amortización y coste total del préstamo.</p><span class="tool-arrow">→</span></div>
+      <div class="tool-card" onclick="goPage('porcentaje')" style="border-top-color:#ec4899"><div class="tool-icon" style="background:rgba(236,72,153,0.1)">%</div><div class="tool-badge green">✓ Gratis</div><h3>Calculadora Porcentaje</h3><p>Descuentos, aumentos y proporciones al instante.</p><span class="tool-arrow">→</span></div>
+    </div>
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px">❤️ Salud</h2>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="goPage('imc')" style="border-top-color:#06b6d4"><div class="tool-icon" style="background:rgba(6,182,212,0.1)">⚖️</div><div class="tool-badge amber">★ Renovada</div><h3>Calculadora IMC</h3><p>Índice de Masa Corporal con clasificación OMS y peso ideal.</p><span class="tool-arrow">→</span></div>
+    </div>
+    <div style="margin:36px 0"><span class="ad-label">Publicidad</span><div class="ad-slot">[Google AdSense — In-Content]</div></div>
+  </main>
+</div>
+
+<!-- ==================== PAGE: GUÍAS ==================== -->
+<div id="page-guias" class="page">
+  <div class="page-header" style="--page-glow:rgba(0,212,255,0.06);--page-accent:#00d4ff">
+    <div class="breadcrumb"><span class="link" onclick="goPage('home')">Inicio</span> › <span>Guías</span></div>
+    <h1>Guías y <em>artículos</em></h1>
+    <p>Explica en profundidad los conceptos fiscales, laborales y financieros más buscados en España.</p>
+  </div>
+  <main style="max-width:1200px;margin:0 auto;padding:32px 24px 64px">
+    <div class="guides-grid">
+      <div class="guide-card" onclick="goPage('salario')"><span class="guide-tag" style="background:rgba(0,212,255,0.1);color:var(--accent)">Laboral</span><h3>Cómo calcular tu salario neto desde el bruto en 2025</h3><p>Guía completa paso a paso para entender IRPF, SS y cuánto recibes realmente.</p><div class="guide-meta">📖 8 min · Enero 2025</div></div>
+      <div class="guide-card" onclick="goPage('irpf')"><span class="guide-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa">Fiscal</span><h3>Tramos del IRPF 2025: tabla completa y cómo funciona</h3><p>Todos los tramos del impuesto sobre la renta con ejemplos reales.</p><div class="guide-meta">📖 12 min · Enero 2025</div></div>
+      <div class="guide-card" onclick="goPage('iva')"><span class="guide-tag" style="background:rgba(16,185,129,0.1);color:var(--accent3)">IVA</span><h3>Tipos de IVA en España: 21%, 10%, 4% y cuándo aplica</h3><p>Guía definitiva sobre el IVA en España: qué llevan cada tipo y cómo calcularlo.</p><div class="guide-meta">📖 6 min · 2025</div></div>
+      <div class="guide-card" onclick="goPage('hipoteca')"><span class="guide-tag" style="background:rgba(245,158,11,0.1);color:var(--accent4)">Vivienda</span><h3>Cómo calcular la hipoteca: cuota, costes y amortización</h3><p>Todo lo que necesitas saber antes de firmar una hipoteca en España en 2025.</p><div class="guide-meta">📖 10 min · 2025</div></div>
+      <div class="guide-card" onclick="goPage('imc')"><span class="guide-tag" style="background:rgba(6,182,212,0.1);color:#06b6d4">Salud</span><h3>IMC: qué es, cómo se calcula y qué indica sobre tu salud</h3><p>El Índice de Masa Corporal explicado con los rangos de la OMS y sus limitaciones.</p><div class="guide-meta">📖 5 min · 2025</div></div>
+      <div class="guide-card" onclick="goPage('porcentaje')"><span class="guide-tag" style="background:rgba(236,72,153,0.1);color:#ec4899">Matemáticas</span><h3>Cómo calcular porcentajes: fórmulas y ejemplos prácticos</h3><p>Descuentos, aumentos, variación porcentual y proporciones explicadas con ejemplos.</p><div class="guide-meta">📖 4 min · 2025</div></div>
+    </div>
+    <div style="margin:36px 0"><span class="ad-label">Publicidad</span><div class="ad-slot">[Google AdSense — In-Content]</div></div>
+    <div style="padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-top:24px">
+      <h2 style="font-size:1.15rem;color:var(--white);margin-bottom:10px">20 ideas de artículos para captar tráfico SEO</h2>
+      <ol style="color:var(--text2);font-size:0.875rem;line-height:2;margin-left:20px">
+        <li>¿Cuánto cuesta un empleado a la empresa en España?</li>
+        <li>Diferencia entre salario bruto y neto: guía completa</li>
+        <li>Cómo leer tu nómina paso a paso</li>
+        <li>Tramos del IRPF 2025 en cada comunidad autónoma</li>
+        <li>¿Cuándo me devuelve Hacienda el IRPF?</li>
+        <li>Gastos deducibles en el IRPF que quizás no conoces</li>
+        <li>IVA intracomunitario: qué es y cómo funciona</li>
+        <li>Diferencia entre factura con y sin IVA (exenta)</li>
+        <li>Hipoteca fija vs variable: comparativa 2025</li>
+        <li>Euríbor 2025: evolución y previsiones</li>
+        <li>¿Qué gastos tiene comprar una vivienda en España?</li>
+        <li>Tabla de amortización hipotecaria: cómo interpretarla</li>
+        <li>IMC en niños y adolescentes: cómo se calcula</li>
+        <li>Diferencia entre IMC y porcentaje de grasa corporal</li>
+        <li>Cómo calcular un descuento del 20% fácilmente</li>
+        <li>Conversión de unidades de peso y medida</li>
+        <li>Calculadora de finiquito: cuánto me corresponde</li>
+        <li>Paga extra en España: cuándo y cuánto se cobra</li>
+        <li>Diferencia entre autónomo y asalariado: cotizaciones</li>
+        <li>Calendario laboral 2025 por comunidad autónoma</li>
+      </ol>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== PAGE: LEGAL ==================== -->
+<div id="page-legal" class="page">
+  <div class="legal-container">
+    <div class="legal-header"><h1>Información legal</h1><p>Política de privacidad, aviso legal y cookies de CalcuFácil.es</p></div>
+    <div class="legal-nav-pills">
+      <button class="lpill active" onclick="setLegal('privacidad',this)">Política de privacidad</button>
+      <button class="lpill" onclick="setLegal('aviso',this)">Aviso legal</button>
+      <button class="lpill" onclick="setLegal('cookies',this)">Cookies</button>
+    </div>
+    <div id="legal-privacidad" class="legal-section active">
+      <h2>1. Responsable del tratamiento</h2>
+      <p>En cumplimiento del RGPD y la LOPDGDD, el responsable del tratamiento de datos de <strong>calcufacil.es</strong> es el titular del sitio. Email de contacto: <strong>privacidad@calcufacil.es</strong></p>
+      <h2>2. Datos que recopilamos</h2>
+      <p>CalcuFácil <strong>no recopila datos personales</strong> a través de sus calculadoras. Todos los cálculos se realizan en tu navegador. Podemos recopilar de forma automática datos anónimos de navegación a través de Google Analytics y datos de rendimiento publicitario con Google AdSense.</p>
+      <h2>3. Finalidad y base jurídica</h2>
+      <ul>
+        <li><strong>Analítica web:</strong> mejora de la experiencia. Base: interés legítimo.</li>
+        <li><strong>Publicidad:</strong> anuncios relevantes con Google AdSense. Base: consentimiento.</li>
+      </ul>
+      <h2>4. Tus derechos</h2>
+      <p>Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición escribiendo a <strong>privacidad@calcufacil.es</strong>. También puedes reclamar ante la <a href="https://www.aepd.es" target="_blank">AEPD</a>.</p>
+      <h2>5. Conservación de datos</h2>
+      <p>Los datos de analítica se conservan durante un máximo de 14 meses conforme a la política de Google Analytics.</p>
+    </div>
+    <div id="legal-aviso" class="legal-section">
+      <h2>1. Titular del sitio web</h2>
+      <p>El presente sitio web, <strong>calcufacil.es</strong>, es propiedad de su titular (datos disponibles bajo solicitud a través de privacidad@calcufacil.es). El acceso y uso de este sitio web implica la aceptación de las presentes condiciones.</p>
+      <h2>2. Objeto y naturaleza del servicio</h2>
+      <p>CalcuFácil ofrece calculadoras y herramientas de utilidad de carácter informativo y orientativo. Los resultados obtenidos son estimaciones y no constituyen asesoramiento fiscal, financiero, médico ni legal.</p>
+      <h2>3. Propiedad intelectual</h2>
+      <p>El diseño, código y contenidos del sitio son propiedad del titular y están protegidos por la legislación española e internacional de propiedad intelectual. Se prohíbe su reproducción total o parcial sin autorización expresa.</p>
+      <h2>4. Limitación de responsabilidad</h2>
+      <p>CalcuFácil no garantiza la exactitud absoluta de los resultados para todos los supuestos. Para decisiones fiscales, financieras o médicas de importancia, consulta siempre con un profesional cualificado.</p>
+    </div>
+    <div id="legal-cookies" class="legal-section">
+      <h2>¿Qué son las cookies?</h2>
+      <p>Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Permiten recordar tus preferencias y mejorar tu experiencia de navegación.</p>
+      <h2>Cookies que utilizamos</h2>
+      <ul>
+        <li><strong>Cookies técnicas (propias):</strong> necesarias para el funcionamiento básico del sitio. No requieren consentimiento.</li>
+        <li><strong>Cookies de analítica (Google Analytics):</strong> nos permiten conocer cómo usan los usuarios el sitio de forma anónima.</li>
+        <li><strong>Cookies publicitarias (Google AdSense):</strong> utilizadas para mostrarte anuncios relevantes basados en tus intereses.</li>
+      </ul>
+      <h2>Cómo gestionar las cookies</h2>
+      <p>Puedes configurar tu navegador para rechazar o eliminar cookies. Ten en cuenta que algunas funcionalidades pueden verse afectadas. Más información en la <a href="https://policies.google.com/privacy" target="_blank">Política de privacidad de Google</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" onclick="goPage('home')"><span class="logo-icon">🧮</span>Calcu<span style="color:var(--accent)">Fácil</span></div>
+        <p>Portal de calculadoras online gratuitas para España. Herramientas fiscales y financieras actualizadas 2025.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculadoras</h4>
+        <ul>
+          <li><button class="flink" onclick="goPage('salario')">Salario Neto</button></li>
+          <li><button class="flink" onclick="goPage('irpf')">IRPF 2025</button></li>
+          <li><button class="flink" onclick="goPage('iva')">IVA</button></li>
+          <li><button class="flink" onclick="goPage('hipoteca')">Hipoteca</button></li>
+          <li><button class="flink" onclick="goPage('porcentaje')">Porcentaje</button></li>
+          <li><button class="flink" onclick="goPage('imc')">IMC</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contenido</h4>
+        <ul>
+          <li><button class="flink" onclick="goPage('guias')">Guías y artículos</button></li>
+          <li><button class="flink" onclick="goPage('herramientas')">Todas las herramientas</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><button class="flink" onclick="setLegal('aviso');goPage('legal')">Aviso legal</button></li>
+          <li><button class="flink" onclick="setLegal('privacidad');goPage('legal')">Privacidad</button></li>
+          <li><button class="flink" onclick="setLegal('cookies');goPage('legal')">Cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CalcuFácil.es — Calculadoras online para España</span>
+      <span>Resultados orientativos. Consulta con un profesional para decisiones importantes.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== ROUTING =====
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) { pg.classList.add('active'); window.scrollTo(0, 0); }
+  document.querySelector('.nav-links').classList.remove('open');
+  // Trigger calc on page switch
+  if (id==='salario') calcSalario();
+  if (id==='iva') calcIVA();
+  if (id==='hipoteca') calcHipoteca();
+  if (id==='irpf') calcIRPF();
+  if (id==='porcentaje') { calcPct1(); calcDescuento(); }
+  if (id==='imc') calcIMC();
+}
+
+// ===== SEARCH =====
+const TOOLS = [
+  {name:'Calculadora de Salario Neto',desc:'Bruto a neto con IRPF y SS',icon:'💰',page:'salario'},
+  {name:'Calculadora de IRPF',desc:'Tramos 2025 actualizados',icon:'📊',page:'irpf'},
+  {name:'Calculadora de IVA',desc:'21%, 10% y 4%',icon:'🧾',page:'iva'},
+  {name:'Calculadora de Hipoteca',desc:'Cuota y amortización',icon:'🏠',page:'hipoteca'},
+  {name:'Calculadora de Porcentaje',desc:'Descuentos, aumentos y más',icon:'%',page:'porcentaje'},
+  {name:'Calculadora de IMC',desc:'Índice de masa corporal',icon:'⚖️',page:'imc'},
+];
+const inp = document.getElementById('hero-search-input');
+const res = document.getElementById('search-results');
+inp.addEventListener('input', function(){
+  const q = this.value.toLowerCase().trim();
+  if (!q) { res.classList.remove('open'); return; }
+  const f = TOOLS.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
+  if (!f.length) { res.classList.remove('open'); return; }
+  res.innerHTML = f.slice(0,5).map(t =>
+    `<div class="sr-item" onclick="goPage('${t.page}')">
+      <span style="font-size:1.2rem">${t.icon}</span>
+      <div><div class="sr-name">${t.name}</div><div class="sr-desc">${t.desc}</div></div>
+    </div>`
+  ).join('');
+  res.classList.add('open');
+});
+document.addEventListener('click', e => { if (!e.target.closest('.hero-search')) res.classList.remove('open'); });
+
+// ===== FMT =====
+function fmt(n,d=0){ return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:d}).format(n); }
+function fmtN(n,d=2){ return new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n); }
+
+// ===== SALARIO NETO =====
+let sTab='anual';
+function calcSalario(){
+  const bruto=parseFloat(document.getElementById('s-bruto').value)||0;
+  const pagas=parseInt(document.getElementById('s-pagas').value);
+  if(bruto<=0) return;
+  const ss=bruto*0.0635;
+  const minP=5550;
+  const base=Math.max(0,bruto-minP);
+  const tramos=[[12450,0.19],[20200,0.24],[35200,0.30],[60000,0.37],[300000,0.45],[Infinity,0.47]];
+  let irpf=0,prev=0;
+  for(const[h,t] of tramos){ if(base<=prev) break; irpf+=(Math.min(base,h)-prev)*t; prev=h; }
+  const neto=bruto-irpf-ss;
+  const pct=((irpf/bruto)*100).toFixed(1);
+  document.getElementById('s-r-bruto-a').textContent=fmt(bruto);
+  document.getElementById('s-r-irpf-a').textContent='− '+fmt(irpf);
+  document.getElementById('s-r-ss-a').textContent='− '+fmt(ss);
+  document.getElementById('s-r-neto-a').textContent=fmt(neto);
+  document.getElementById('s-r-pct').textContent=pct+'%';
+  document.getElementById('s-r-paga').textContent=fmt(neto/pagas)+' por paga';
+  document.getElementById('s-r-bruto-m').textContent=fmt(bruto/12);
+  document.getElementById('s-r-irpf-m').textContent='− '+fmt(irpf/12);
+  document.getElementById('s-r-ss-m').textContent='− '+fmt(ss/12);
+  document.getElementById('s-r-neto-m').textContent=fmt(neto/12);
+}
+function setSTab(tab,btn){
+  sTab=tab;
+  document.getElementById('s-tab-anual').style.display=tab==='anual'?'block':'none';
+  document.getElementById('s-tab-mensual').style.display=tab==='mensual'?'block':'none';
+  document.querySelectorAll('.result-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== IVA =====
+let ivaRate=21, ivaDir='anadir';
+function setIVA(r,btn){ ivaRate=r; document.querySelectorAll('.iva-type-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); calcIVA(); }
+function setDir(d,btn){ ivaDir=d; document.querySelectorAll('.dir-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('iva-input-label').textContent=d==='anadir'?'Importe sin IVA (base imponible)':'Importe con IVA incluido'; calcIVA(); }
+function calcIVA(){
+  const im=parseFloat(document.getElementById('iva-importe').value)||0;
+  let base,cuota,total;
+  if(ivaDir==='anadir'){ base=im; cuota=base*(ivaRate/100); total=base+cuota; }
+  else{ total=im; base=total/(1+ivaRate/100); cuota=total-base; }
+  document.getElementById('iva-r-base').textContent=fmt(base,2);
+  document.getElementById('iva-r-cuota').textContent=fmt(cuota,2);
+  document.getElementById('iva-r-total').textContent=fmt(total,2);
+  document.getElementById('iva-cuota-label').textContent='Cuota IVA ('+ivaRate+'%)';
+}
+
+// ===== HIPOTECA =====
+function syncHRange(){ const v=document.getElementById('h-capital').value; const r=document.getElementById('h-cap-range'); if(r) r.value=Math.min(Math.max(v,50000),800000); }
+function syncHInput(){ document.getElementById('h-capital').value=document.getElementById('h-cap-range').value; }
+function calcHipoteca(){
+  const C=parseFloat(document.getElementById('h-capital').value)||0;
+  const r=parseFloat(document.getElementById('h-interes').value)||0;
+  const n=parseFloat(document.getElementById('h-plazo').value)||0;
+  if(C<=0||r<=0||n<=0) return;
+  const i=r/100/12; const meses=n*12;
+  const cuota=C*(i*Math.pow(1+i,meses))/(Math.pow(1+i,meses)-1);
+  const total=cuota*meses;
+  const intereses=total-C;
+  document.getElementById('h-r-cuota').textContent=fmt(cuota,2);
+  document.getElementById('h-r-sub').textContent='Durante '+n+' años ('+meses+' cuotas)';
+  document.getElementById('h-r-total').textContent=fmt(total,0);
+  document.getElementById('h-r-int').textContent=fmt(intereses,0);
+  let saldo=C, tbody='';
+  for(let y=1;y<=n;y++){
+    let capY=0,intY=0;
+    for(let m=0;m<12;m++){ const iM=saldo*i; const cM=cuota-iM; capY+=cM; intY+=iM; saldo-=cM; }
+    if(saldo<0) saldo=0;
+    tbody+=`<tr><td>Año ${y}</td><td>${fmt(cuota*12,0)}</td><td class="cap-col">${fmt(capY,0)}</td><td class="int-col">${fmt(intY,0)}</td><td>${fmt(Math.max(saldo,0),0)}</td></tr>`;
+  }
+  document.getElementById('h-amort-body').innerHTML=tbody;
+}
+function toggleAmort(){ document.getElementById('h-amort-wrap').classList.toggle('open'); document.getElementById('h-amort-toggle').classList.toggle('open'); }
+
+// ===== IRPF =====
+function calcIRPF(){
+  const bruto=parseFloat(document.getElementById('irpf-bruto').value)||0;
+  if(bruto<=0) return;
+  const tramos=[[12450,0.19],[20200,0.24],[35200,0.30],[60000,0.37],[300000,0.45],[Infinity,0.47]];
+  const tramosLabels=['0 – 12.450 €','12.450 – 20.200 €','20.200 – 35.200 €','35.200 – 60.000 €','60.000 – 300.000 €','+ 300.000 €'];
+  const minP=5550; const base=Math.max(0,bruto-minP);
+  let irpf=0,prev=0,tbody='';
+  for(let i=0;i<tramos.length;i++){
+    const[h,t]=tramos[i];
+    if(base<=prev) break;
+    const enT=Math.min(base,h)-prev;
+    const cuotaT=enT*t;
+    irpf+=cuotaT;
+    tbody+=`<tr><td>${tramosLabels[i]}</td><td>${fmt(enT,0)}</td><td>${(t*100).toFixed(0)}%</td><td>${fmt(cuotaT,0)}</td></tr>`;
+    prev=h;
+  }
+  const tipo=((irpf/bruto)*100).toFixed(1);
+  document.getElementById('irpf-r-tipo').textContent=tipo+'%';
+  document.getElementById('irpf-r-cuota').textContent=fmt(irpf,0);
+  document.getElementById('irpf-r-mensual').textContent=fmt(irpf/12,0);
+  document.getElementById('irpf-tbody').innerHTML=tbody;
+}
+
+// ===== PORCENTAJE =====
+let pctMode=1;
+function setPctMode(m){
+  pctMode=m;
+  document.getElementById('pct-mode-1').style.display=m===1?'block':'none';
+  document.getElementById('pct-mode-2').style.display=m===2?'block':'none';
+  document.getElementById('pct-btn-1').classList.toggle('active',m===1);
+  document.getElementById('pct-btn-2').classList.toggle('active',m===2);
+  if(m===1) calcPct1(); else calcPct2();
+}
+function calcPct1(){
+  const x=parseFloat(document.getElementById('p1-x').value)||0;
+  const y=parseFloat(document.getElementById('p1-y').value)||1;
+  document.getElementById('p1-result').textContent=fmtN((x/y)*100)+'%';
+}
+function calcPct2(){
+  const p=parseFloat(document.getElementById('p2-pct').value)||0;
+  const v=parseFloat(document.getElementById('p2-val').value)||0;
+  document.getElementById('p2-result').textContent=fmt(v*p/100,2);
+}
+function calcDescuento(){
+  const precio=parseFloat(document.getElementById('desc-precio').value)||0;
+  const d=parseFloat(document.getElementById('desc-pct').value)||0;
+  document.getElementById('desc-result').textContent=fmt(precio*(1-d/100),2);
+}
+
+// ===== IMC =====
+function calcIMC(){
+  const peso=parseFloat(document.getElementById('imc-peso').value)||0;
+  const alt=parseFloat(document.getElementById('imc-altura').value)||1;
+  const altM=alt/100;
+  const imc=peso/(altM*altM);
+  document.getElementById('imc-valor').textContent=fmtN(imc,1);
+  let cat,desc,color;
+  if(imc<18.5){cat='Bajo peso';desc='Tu peso está por debajo del rango saludable. Consulta con un profesional de la salud.';color='#60a5fa';}
+  else if(imc<25){cat='✅ Peso normal';desc='Tu IMC se encuentra dentro del rango saludable según la OMS (18,5 – 24,9).';color='#10b981';}
+  else if(imc<30){cat='⚠️ Sobrepeso';desc='Tu IMC indica sobrepeso. Pequeños cambios en dieta y actividad física pueden ayudar.';color='#f59e0b';}
+  else if(imc<35){cat='⚠️ Obesidad grado I';desc='Tu IMC indica obesidad grado I. Consulta con un médico para orientación personalizada.';color='#f97316';}
+  else{cat='⛔ Obesidad grado II+';desc='Tu IMC indica obesidad severa. Es importante consultar con un profesional de la salud.';color='#ef4444';}
+  document.getElementById('imc-cat').textContent=cat;
+  document.getElementById('imc-cat').style.color=color;
+  document.getElementById('imc-valor').style.color=color;
+  document.getElementById('imc-desc').textContent=desc;
+}
+
+// ===== LEGAL =====
+function setLegal(section, btn){
+  document.querySelectorAll('.legal-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.lpill').forEach(b=>b.classList.remove('active'));
+  const s=document.getElementById('legal-'+section);
+  if(s) s.classList.add('active');
+  if(btn) btn.classList.add('active');
+  else { const pills=document.querySelectorAll('.lpill'); pills.forEach(p=>{ if(p.getAttribute('onclick').includes(section)) p.classList.add('active'); }); }
+}
+
+// ===== INIT =====
+calcSalario();
+calcIVA();
+calcHipoteca();
+calcIRPF();
+calcPct1();
+calcDescuento();
+calcIMC();
+</script>
+</body>
+</html>
